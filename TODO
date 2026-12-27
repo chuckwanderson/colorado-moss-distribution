@@ -1,0 +1,8 @@
+Major:
+
+Add elevation range slider.
+
+
+
+No, maybe not needed: Change st.session_state['sidebar_version'] to 'selected_version' and add map selected points to the session_state
+ - map_view  add 'selected_points_key"  to st.session_state

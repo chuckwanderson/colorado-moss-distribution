@@ -1,0 +1,87 @@
+Python 3.14.4 | packaged by conda-forge | (main, Apr  8 2026, 02:33:53) [Clang 20.1.8 ]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 9.16.1 -- An enhanced Interactive Python. Type '?' for help.
+Tip: IPython 0.0.2 was announced 25 years ago: https://mail.python.org/pipermail/python-list/2001-December/093408.html
+
+In [1]: import pandas as pd
+    ... import plotly.graph_objects as go
+    ... 
+    ... df = pd.read_csv("points.csv")   # or read_csv
+    ... 
+    ... fig = go.Figure(go.Scattermapbox(
+    ...     lat=df["lat"],
+    ...     lon=df["lon"],
+    ...     mode="markers",
+    ...     customdata=df.index,            # or df[["id", "name"]] for more fields
+    ...     hovertemplate="Row %{customdata}<extra></extra>",
+    ... ))
+    ... fig.update_layout(mapbox_style="open-street-map")
+
+---------------------------------------------------------------------------
+FileNotFoundError                         Traceback (most recent call last)
+File ~/res/moss/2026-nov/colorado-moss-dist-clauded/index_clicked_point.py:4
+      1 import pandas as pd
+      2 import plotly.graph_objects as go
+----> 4 df = pd.read_csv("points.csv")   # or read_csv
+      6 fig = go.Figure(go.Scattermapbox(
+      7     lat=df["lat"],
+      8     lon=df["lon"],
+   (...)     11     hovertemplate="Row %{customdata}<extra></extra>",
+     12 ))
+     13 fig.update_layout(mapbox_style="open-street-map")
+
+File ~/anaconda3/envs/py314/lib/python3.14/site-packages/pandas/io/parsers/readers.py:1866, in read_csv(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, skip_blank_lines, parse_dates, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, low_memory, memory_map, float_precision, storage_options, dtype_backend)
+   1853 kwds_defaults = _refine_defaults_read(
+   1854     dialect,
+   1855     delimiter,
+   (...)   1862     lineterminator=lineterminator,
+   1863 )
+   1864 kwds.update(kwds_defaults)
+-> 1866 return _read(filepath_or_buffer, kwds)
+
+File ~/anaconda3/envs/py314/lib/python3.14/site-packages/pandas/io/parsers/readers.py:423, in _read(filepath_or_buffer, kwds)
+    420             return result
+    422 # Create the parser.
+--> 423 parser = TextFileReader(filepath_or_buffer, **kwds)
+    425 if chunksize or iterator:
+    426     return parser
+
+File ~/anaconda3/envs/py314/lib/python3.14/site-packages/pandas/io/parsers/readers.py:2721, in TextFileReader.__init__(self, f, engine, **kwds)
+   2718     self.options["has_index_names"] = kwds["has_index_names"]
+   2720 self.handles: IOHandles | None = None
+-> 2721 self._engine = self._make_engine(f, self.engine)
+
+File ~/anaconda3/envs/py314/lib/python3.14/site-packages/pandas/io/parsers/readers.py:2988, in TextFileReader._make_engine(self, f, engine)
+   2983 is_text = engine in ("python", "python-fwf") or (
+   2984     engine == "c"
+   2985     and self.options.get("encoding", "utf-8") not in (None, "utf-8")
+   2986 )
+   2987 mode = "r" if is_text else "rb"
+-> 2988 self.handles = get_handle(
+   2989     f,
+   2990     mode,
+   2991     encoding=self.options.get("encoding", None),
+   2992     compression=self.options.get("compression", None),
+   2993     memory_map=self.options.get("memory_map", False),
+   2994     is_text=is_text,
+   2995     errors=self.options.get("encoding_errors", "strict"),
+   2996     storage_options=self.options.get("storage_options", None),
+   2997 )
+   2998 assert self.handles is not None
+   2999 f = self.handles.handle
+
+File ~/anaconda3/envs/py314/lib/python3.14/site-packages/pandas/io/common.py:948, in get_handle(path_or_buf, mode, encoding, compression, memory_map, is_text, errors, storage_options)
+    939         handle = open(
+    940             handle,
+    941             ioargs.mode,
+   (...)    944             newline="",
+    945         )
+    946     else:
+    947         # Binary mode
+--> 948         handle = open(handle, ioargs.mode)
+    949     handles.append(handle)
+    951 # Convert BytesIO or file objects passed with an encoding
+
+FileNotFoundError: [Errno 2] No such file or directory: 'points.csv'
+
+In [6]: 
